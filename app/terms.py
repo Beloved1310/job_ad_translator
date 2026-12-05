@@ -1,6 +1,23 @@
-"""A lookup of AI terms, each explained as something a software engineer already knows.
+"""terms.py: AI terms explained as things a software engineer already knows.
 
-Pure functions: no network, no files, no logging.
+WHAT IS IN HERE
+  NOT_FOUND             The message for terms we have not explained yet.
+  TERMS                 AI term -> explanation, written as a software engineering comparison.
+  ALIASES               Other ways adverts write a term ("LLMs", "vector DB") -> the TERMS key.
+  find_term(term)       Turns any spelling into our standard name ("LLMs" -> "LLM"), or None.
+  explain_term(term)    Finds one term's explanation, or the NOT_FOUND message.
+  explain_terms(terms)  Attaches an explanation to every term the model found, and lists
+                        each term only once ("LLM" and "large language models" are one).
+
+HOW IT CONNECTS
+  service.py calls explain_terms() on the list of terms the model returned.
+  Note the split: the model only *finds* the terms in the advert. The explanations
+  come from this fixed table that we wrote and checked, not from the model.
+  Pure functions: no network, no files, no logging.
+
+SOFTWARE SKILL -> AI ENGINEERING
+  A plain lookup table. Use the model only for what code can't do (reading messy
+  text), and plain code for everything else: cheaper, faster, and the same every time.
 """
 
 NOT_FOUND = "Not in our lookup yet. Covered in a later session."
@@ -62,20 +79,38 @@ ALIASES: dict[str, str] = {
 }
 
 
+def find_term(term: str) -> str | None:
+    """Return our standard name for a term ("large language models" -> "LLM"), or None."""
+    key = term.strip().lower()
+    for name in TERMS:
+        if name.lower() == key:
+            return name
+    if key in ALIASES:
+        return ALIASES[key]
+    return None
+
+
 def explain_term(term: str) -> str:
     """Return the plain explanation for a term, or the 'not found' message."""
-    key = term.strip().lower()
-    for name, explanation in TERMS.items():
-        if name.lower() == key:
-            return explanation
-    if key in ALIASES:
-        return TERMS[ALIASES[key]]
-    return NOT_FOUND
+    name = find_term(term)
+    if name is None:
+        return NOT_FOUND
+    return TERMS[name]
 
 
 def explain_terms(terms: list[str]) -> list[dict]:
-    """Attach an explanation to every term the model found."""
+    """Attach an explanation to every term the model found, listing each term only once.
+
+    The model may name the same thing twice ("LLM" and "large language models").
+    Both map to one standard name, so we keep the first and skip the repeat.
+    """
     explained = []
+    seen = set()
     for term in terms:
-        explained.append({"term": term, "explanation": explain_term(term)})
+        # Known terms use our standard name. Unknown terms keep the advert's wording.
+        name = find_term(term) or term.strip()
+        if name.lower() in seen:
+            continue
+        seen.add(name.lower())
+        explained.append({"term": name, "explanation": explain_term(name)})
     return explained
