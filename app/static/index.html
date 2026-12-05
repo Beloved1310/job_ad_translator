@@ -1,4 +1,16 @@
 <!doctype html>
+<!--
+  index.html: the one page of the app. Structure only; behaviour is in app.js, looks in style.css.
+
+  WHAT IS ON THE PAGE, TOP TO BOTTOM
+    Header        Title and one-line description.
+    #inputs       Step 1 the advert box, step 2 "Predict first" (optional), step 3 Translate.
+                  Fades away when a result arrives.
+    #error        Friendly message plus "Show saved example result". Hidden until needed.
+    #results      Edit advert button, role and what they do, your predictions,
+                  Must have / Nice to have with ok or flagged badges, AI terms, token counts.
+                  Hidden until a result arrives.
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -7,15 +19,19 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <main>
-    <header>
+  <header class="topbar">
+    <div class="topbar-inner">
       <h1>Job Ad Translator</h1>
       <p class="lead">Paste an AI job advert. Get the real role, the real requirements, and the AI terms in plain engineering language.</p>
-    </header>
+    </div>
+  </header>
 
+  <main>
+    <!-- The inputs. They fade away when a result arrives, and come back with "Edit advert". -->
+    <div id="inputs" class="inputs">
     <!-- Step 1: the advert -->
     <section class="panel">
-      <label for="advert">Job advert</label>
+      <label for="advert"><span class="step">1</span>Paste the job advert</label>
       <textarea id="advert" rows="10" placeholder="Paste the job advert here..."></textarea>
       <div class="row">
         <button id="load-sample" class="secondary" type="button">Load sample advert</button>
@@ -25,49 +41,58 @@
 
     <!-- Step 2 (optional): predict before you look -->
     <section class="panel">
-      <label for="predictions">Predict first <span class="muted">(optional)</span></label>
+      <label for="predictions"><span class="step">2</span>Predict first <span class="optional">optional</span></label>
       <input id="predictions" type="text" placeholder="Skills you expect, comma separated. For example: Python, RAG, Kubernetes">
     </section>
 
-    <div class="row">
+    <!-- Step 3: go -->
+    <div class="row action-row">
+      <span class="step">3</span>
       <button id="translate" type="button">Translate</button>
-      <span id="loading" class="muted" hidden>Reading the advert... this can take up to a minute.</span>
+      <span id="loading" class="loading" hidden>Reading the advert... this can take up to a minute.</span>
+    </div>
     </div>
 
     <!-- Errors -->
-    <section id="error" class="panel error" hidden>
+    <section id="error" class="panel error" role="alert" hidden>
       <p id="error-message"></p>
       <button id="show-saved" class="secondary" type="button">Show saved example result</button>
     </section>
 
     <!-- Results -->
     <section id="results" hidden>
+      <div class="results-bar">
+        <button id="edit-advert" class="secondary" type="button">← Edit advert</button>
+      </div>
       <p id="saved-note" class="note" hidden>Showing the saved example result, not a live answer.</p>
 
-      <div class="panel">
-        <h2 id="role"></h2>
-        <p id="what-they-do"></p>
+      <div class="panel role-card">
+        <p class="eyebrow">The role</p>
+        <h2 id="role">Role</h2>
+        <p class="eyebrow">What they actually do</p>
+        <p id="what-they-do" class="what-they-do"></p>
       </div>
 
-      <div class="panel" id="prediction-panel" hidden>
+      <div class="panel predictions" id="prediction-panel" hidden>
         <h3>Your predictions</h3>
         <ul id="prediction-list" class="plain"></ul>
       </div>
 
       <div class="columns">
-        <div class="panel">
-          <h3>Must have</h3>
+        <div class="panel req must">
+          <h3>Must have <span id="must-count" class="count"></span></h3>
           <ul id="must-list" class="plain"></ul>
         </div>
-        <div class="panel">
-          <h3>Nice to have</h3>
+        <div class="panel req nice">
+          <h3>Nice to have <span id="nice-count" class="count"></span></h3>
           <ul id="nice-list" class="plain"></ul>
         </div>
       </div>
 
       <div class="panel">
         <h3>AI terms, in engineering language</h3>
-        <dl id="terms-list"></dl>
+        <p class="hint">Click a term to see what it means.</p>
+        <div id="terms-list" class="terms"></div>
       </div>
 
       <p id="usage" class="usage"></p>
