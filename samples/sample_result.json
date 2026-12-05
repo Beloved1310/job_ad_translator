@@ -73,47 +73,47 @@
       "explanation": "Retrieval-augmented generation: look up relevant documents first, then paste them into the prompt. Like a cache-aside read that fills the model's context before the call."
     },
     {
-      "term": "embeddings",
+      "term": "Embeddings",
       "explanation": "A function that turns text into a list of numbers, so similar meanings end up close together. Like a hash, but similar inputs give similar outputs."
     },
     {
-      "term": "vector database",
+      "term": "Vector database",
       "explanation": "A database indexed for 'find the nearest lists of numbers'. Like a search index, but it matches by meaning instead of exact keywords."
     },
     {
-      "term": "prompts",
+      "term": "Prompt",
       "explanation": "The request body you send to the model. Wording, order and examples change the result, like arguments to a function."
     },
     {
-      "term": "structured output",
+      "term": "Structured output",
       "explanation": "Asking the model to reply in a fixed JSON schema. Like an API contract, but you still validate the response."
     },
     {
-      "term": "tool calling",
+      "term": "Tool calling",
       "explanation": "The model replies with a request to call one of your functions, with arguments. Your code runs it and sends back the result. Like an RPC the model asks for."
     },
     {
-      "term": "evaluation",
+      "term": "Evaluation",
       "explanation": "A test suite for model behaviour. You run fixed inputs through the system and score the outputs, like regression tests."
     },
     {
-      "term": "hallucination",
+      "term": "Hallucination",
       "explanation": "A 200 OK with wrong data. The model answers confidently and fluently, but the content is made up."
     },
     {
-      "term": "tokens",
+      "term": "Tokens",
       "explanation": "The unit the model reads and bills by, roughly three quarters of a word. Like bytes on a metered network connection."
     },
     {
-      "term": "context window",
+      "term": "Context window",
       "explanation": "The maximum request size the model accepts, measured in tokens. Like a request body size limit; anything over it is cut off or rejected."
     },
     {
-      "term": "agents",
+      "term": "Agent",
       "explanation": "A loop: the model picks a tool, your code runs it, the result goes back in, repeat until done. Like a worker process whose control flow is decided at runtime."
     },
     {
-      "term": "fine-tuning",
+      "term": "Fine-tuning",
       "explanation": "Further training an existing model on your own examples. Like forking a library and patching its defaults, instead of configuring it at call time."
     },
     {

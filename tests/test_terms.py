@@ -1,4 +1,10 @@
-"""Unit tests for the AI terms lookup."""
+"""test_terms.py: unit tests for the AI terms lookup in terms.py.
+
+WHAT IS TESTED
+  Every required term is in TERMS, hallucination uses the "200 OK with wrong data"
+  comparison, lookups ignore case and understand aliases, and unknown terms get the
+  "not in our lookup yet" message.
+"""
 
 from app.terms import NOT_FOUND, TERMS, explain_term, explain_terms
 
@@ -39,6 +45,16 @@ def test_unknown_term_gets_the_not_found_message() -> None:
     assert explain_term("quantum prompting") == NOT_FOUND
 
 
-def test_explain_terms_keeps_the_original_wording() -> None:
+def test_explain_terms_uses_our_standard_name() -> None:
     result = explain_terms(["vector DB"])
-    assert result == [{"term": "vector DB", "explanation": TERMS["Vector database"]}]
+    assert result == [{"term": "Vector database", "explanation": TERMS["Vector database"]}]
+
+
+def test_explain_terms_lists_the_same_term_only_once() -> None:
+    result = explain_terms(["LLM", "large language models", "RAG", "LLMs"])
+    assert [t["term"] for t in result] == ["LLM", "RAG"]
+
+
+def test_unknown_terms_keep_their_wording_and_are_not_repeated() -> None:
+    result = explain_terms(["Quantum prompting", "quantum prompting"])
+    assert result == [{"term": "Quantum prompting", "explanation": NOT_FOUND}]
