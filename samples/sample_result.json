@@ -1,0 +1,129 @@
+{
+  "role": "Applied AI Engineer",
+  "what_they_do": "Builds and ships backend features that send company documents and live data to an LLM, then checks and tests the answers before staff see them.",
+  "requirements": [
+    {
+      "requirement": "3+ years of software engineering",
+      "type": "must",
+      "quote": "3+ years of professional software engineering experience",
+      "grounded": true
+    },
+    {
+      "requirement": "Python for production services",
+      "type": "must",
+      "quote": "Strong Python, including writing and testing production services",
+      "grounded": true
+    },
+    {
+      "requirement": "REST APIs with FastAPI",
+      "type": "must",
+      "quote": "Experience building REST APIs (we use FastAPI)",
+      "grounded": true
+    },
+    {
+      "requirement": "Integrating LLM APIs",
+      "type": "must",
+      "quote": "Hands-on experience integrating LLM APIs into a real product",
+      "grounded": true
+    },
+    {
+      "requirement": "SQL and PostgreSQL",
+      "type": "must",
+      "quote": "Solid SQL and experience with PostgreSQL",
+      "grounded": true
+    },
+    {
+      "requirement": "Git, code review and CI/CD",
+      "type": "must",
+      "quote": "Comfortable with Git, code review and CI/CD",
+      "grounded": true
+    },
+    {
+      "requirement": "AI agents",
+      "type": "nice",
+      "quote": "Experience with AI agents or multi-step workflows",
+      "grounded": true
+    },
+    {
+      "requirement": "Fine-tuning models",
+      "type": "nice",
+      "quote": "Experience with fine-tuning open-source models",
+      "grounded": true
+    },
+    {
+      "requirement": "MLOps",
+      "type": "nice",
+      "quote": "Familiarity with MLOps practices such as model monitoring",
+      "grounded": true
+    },
+    {
+      "requirement": "Docker and AWS",
+      "type": "nice",
+      "quote": "Experience with Docker and AWS",
+      "grounded": true
+    }
+  ],
+  "terms": [
+    {
+      "term": "LLM",
+      "explanation": "A remote function that takes text and returns likely next text. Think of it as an API that is very good at autocomplete, not a database of facts."
+    },
+    {
+      "term": "RAG",
+      "explanation": "Retrieval-augmented generation: look up relevant documents first, then paste them into the prompt. Like a cache-aside read that fills the model's context before the call."
+    },
+    {
+      "term": "embeddings",
+      "explanation": "A function that turns text into a list of numbers, so similar meanings end up close together. Like a hash, but similar inputs give similar outputs."
+    },
+    {
+      "term": "vector database",
+      "explanation": "A database indexed for 'find the nearest lists of numbers'. Like a search index, but it matches by meaning instead of exact keywords."
+    },
+    {
+      "term": "prompts",
+      "explanation": "The request body you send to the model. Wording, order and examples change the result, like arguments to a function."
+    },
+    {
+      "term": "structured output",
+      "explanation": "Asking the model to reply in a fixed JSON schema. Like an API contract, but you still validate the response."
+    },
+    {
+      "term": "tool calling",
+      "explanation": "The model replies with a request to call one of your functions, with arguments. Your code runs it and sends back the result. Like an RPC the model asks for."
+    },
+    {
+      "term": "evaluation",
+      "explanation": "A test suite for model behaviour. You run fixed inputs through the system and score the outputs, like regression tests."
+    },
+    {
+      "term": "hallucination",
+      "explanation": "A 200 OK with wrong data. The model answers confidently and fluently, but the content is made up."
+    },
+    {
+      "term": "tokens",
+      "explanation": "The unit the model reads and bills by, roughly three quarters of a word. Like bytes on a metered network connection."
+    },
+    {
+      "term": "context window",
+      "explanation": "The maximum request size the model accepts, measured in tokens. Like a request body size limit; anything over it is cut off or rejected."
+    },
+    {
+      "term": "agents",
+      "explanation": "A loop: the model picks a tool, your code runs it, the result goes back in, repeat until done. Like a worker process whose control flow is decided at runtime."
+    },
+    {
+      "term": "fine-tuning",
+      "explanation": "Further training an existing model on your own examples. Like forking a library and patching its defaults, instead of configuring it at call time."
+    },
+    {
+      "term": "MLOps",
+      "explanation": "DevOps for models: versioning, deployment, monitoring and rollback of models and their data, the same way CI/CD handles code."
+    }
+  ],
+  "usage": {
+    "input_tokens": 1184,
+    "output_tokens": 612,
+    "time_ms": 4210
+  }
+}

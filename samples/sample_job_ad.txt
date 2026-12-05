@@ -1,0 +1,30 @@
+Applied AI Engineer
+Northwind Logistics (fictional company) · London or remote (UK) · Full time
+
+About the team
+Our Applied AI team builds LLM-powered features into the tools our 2,000 warehouse and support staff use every day. This year we are shipping an assistant that answers questions about shipments, contracts and internal policies.
+
+What you will do
+- Design, build and ship production features on top of large language models.
+- Build a retrieval-augmented generation (RAG) pipeline over 40,000 internal documents, using embeddings and a vector database.
+- Write and version prompts, and use structured output so every model response can be validated by our services.
+- Add tool calling so the assistant can look up live shipment data from our internal APIs.
+- Own evaluation: build test sets, measure answer quality, and reduce hallucination before each release.
+- Keep an eye on cost and latency by tracking tokens per request and staying well inside the context window.
+
+What we need
+- 3+ years of professional software engineering experience
+- Strong Python, including writing and testing production services
+- Experience building REST APIs (we use FastAPI)
+- Hands-on experience integrating LLM APIs into a real product
+- Solid SQL and experience with PostgreSQL
+- Comfortable with Git, code review and CI/CD
+
+Nice to have
+- Experience with AI agents or multi-step workflows
+- Experience with fine-tuning open-source models
+- Familiarity with MLOps practices such as model monitoring
+- Experience with Docker and AWS
+
+What we offer
+£75,000 – £95,000, 30 days holiday, a learning budget of £1,500 a year, and two office days a month in London.

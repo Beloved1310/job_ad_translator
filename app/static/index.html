@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Ad Translator</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Job Ad Translator</h1>
+      <p class="lead">Paste an AI job advert. Get the real role, the real requirements, and the AI terms in plain engineering language.</p>
+    </header>
+
+    <!-- Step 1: the advert -->
+    <section class="panel">
+      <label for="advert">Job advert</label>
+      <textarea id="advert" rows="10" placeholder="Paste the job advert here..."></textarea>
+      <div class="row">
+        <button id="load-sample" class="secondary" type="button">Load sample advert</button>
+        <span id="char-count" class="muted">0 characters</span>
+      </div>
+    </section>
+
+    <!-- Step 2 (optional): predict before you look -->
+    <section class="panel">
+      <label for="predictions">Predict first <span class="muted">(optional)</span></label>
+      <input id="predictions" type="text" placeholder="Skills you expect, comma separated. For example: Python, RAG, Kubernetes">
+    </section>
+
+    <div class="row">
+      <button id="translate" type="button">Translate</button>
+      <span id="loading" class="muted" hidden>Reading the advert... this can take up to a minute.</span>
+    </div>
+
+    <!-- Errors -->
+    <section id="error" class="panel error" hidden>
+      <p id="error-message"></p>
+      <button id="show-saved" class="secondary" type="button">Show saved example result</button>
+    </section>
+
+    <!-- Results -->
+    <section id="results" hidden>
+      <p id="saved-note" class="note" hidden>Showing the saved example result, not a live answer.</p>
+
+      <div class="panel">
+        <h2 id="role"></h2>
+        <p id="what-they-do"></p>
+      </div>
+
+      <div class="panel" id="prediction-panel" hidden>
+        <h3>Your predictions</h3>
+        <ul id="prediction-list" class="plain"></ul>
+      </div>
+
+      <div class="columns">
+        <div class="panel">
+          <h3>Must have</h3>
+          <ul id="must-list" class="plain"></ul>
+        </div>
+        <div class="panel">
+          <h3>Nice to have</h3>
+          <ul id="nice-list" class="plain"></ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>AI terms, in engineering language</h3>
+        <dl id="terms-list"></dl>
+      </div>
+
+      <p id="usage" class="usage"></p>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
