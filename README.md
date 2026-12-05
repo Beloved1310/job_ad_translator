@@ -42,7 +42,10 @@ All settings are in [app/config.py](app/config.py). They come from environment v
 | `GEMINI_API_KEY` | none | Your Gemini API key |
 | `GEMINI_MODEL` | `gemini-3.8-flash` | Which Gemini model to use |
 | `MODEL_TIMEOUT_SECONDS` | `60` | Give up on the model after this long |
+| `GEMINI_THINKING_LEVEL` | `low` | How much the model thinks first: `minimal`, `low`, `medium` or `high`. Higher is slower |
 | `MAX_ADVERT_CHARS` | `20000` | Reject adverts longer than this |
+
+If the page says the model is not available and the terminal log shows `503 UNAVAILABLE` or `504 DEADLINE_EXCEEDED`, Google's servers are busy with that model. Set `GEMINI_MODEL` in `.env` to another model (for example `gemini-3.5-flash`) and restart the server.
 
 ### Shortcuts
 
@@ -61,6 +64,8 @@ To check code style: `ruff check .` and `ruff format --check .`
 GitHub Actions runs lint and tests on every push ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
 
 ## How it is built
+
+For a guided read through the code (reading order, one request start to finish, and the software skills → AI engineering map), see [CODE_TOUR.md](CODE_TOUR.md). Every file also starts with a header comment saying what it does and how it connects.
 
 ```
   Browser (static/index.html + app.js)

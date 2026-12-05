@@ -1,6 +1,23 @@
-"""The only file that talks to the AI model.
+"""llm.py: the only file that talks to the AI model (Gemini).
 
-To swap models, add retrieval or add tools later, this is the only file to change.
+WHAT IS IN HERE
+  load_system_prompt()   Reads prompts/system.txt: the model's standing instructions.
+  read_usage(response)   Pulls the token counts (in and out) from Gemini's reply.
+  GeminiClient           Wraps the Gemini SDK. Created once when the app starts.
+    __init__(settings)   Sets up the client with our key, model name and 60s timeout.
+    ask_model(advert)    Sends the advert and asks for JSON in the ModelOutput shape.
+                         Returns (raw_text, usage). Any failure becomes ModelUnavailable.
+
+HOW IT CONNECTS
+  service.py calls ask_model(). The service does not know this is Gemini: any object
+  with an ask_model() method will do, which is how the tests pass in a fake model.
+  It returns raw text only. Deciding whether that text is usable is checks.py's job.
+
+SOFTWARE SKILL -> AI ENGINEERING
+  A wrapper around an external API, like one around a payment provider. Keeping the
+  vendor in one file means you can swap models, add retrieval (RAG) or add tools here
+  later without touching the rest of the app.
+
 Checked against google-genai 3.7.0.
 """
 
@@ -39,6 +56,7 @@ class GeminiClient:
     def __init__(self, settings: Settings) -> None:
         """Create the Gemini client once, with our model name, key and timeout."""
         self.model_name = settings.model_name
+        self.thinking_level = settings.thinking_level.upper()
         self.system_prompt = load_system_prompt()
         self.client: genai.Client | None = None
         if settings.gemini_api_key:
@@ -59,6 +77,11 @@ class GeminiClient:
             # Gemini structured output: ask for JSON in the ModelOutput shape.
             response_mime_type="application/json",
             response_schema=ModelOutput,
+            # Less thinking means a faster answer. This task does not need deep reasoning.
+            thinking_config=types.ThinkingConfig(thinking_level=self.thinking_level),
+            # We give the model no tools yet, so switch off the SDK's automatic
+            # function calling. Turn it back on in a later session when we add tools.
+            automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         )
         # Wrap the advert in tags so the model can see where the data starts and ends.
         contents = f"<advert>\n{advert}\n</advert>"
@@ -69,7 +92,8 @@ class GeminiClient:
             )
         except errors.APIError as error:
             # Gemini answered with an error: bad key, rate limit, server error...
-            raise ModelUnavailable(f"Gemini API error {error.code}") from error
+            # error.status is Google's reason, e.g. DEADLINE_EXCEEDED or RESOURCE_EXHAUSTED.
+            raise ModelUnavailable(f"Gemini API error {error.code} {error.status}") from error
         except httpx2.HTTPError as error:
             # We never got an answer: timeout or network problem.
             raise ModelUnavailable(f"Could not reach Gemini: {type(error).__name__}") from error
