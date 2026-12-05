@@ -1,96 +1,311 @@
-/* Plain, high-contrast styles sized for a 1280px projector. */
+/* style.css: how the page looks. No logic here.
+
+   Black background, two colours only: white and amber, plus shades of each.
+   Colour is never the only signal: badges also use fill and symbols.
+   To change the scheme, change the variables in :root below.
+
+   SECTIONS, TOP TO BOTTOM
+     Colours (:root)    Header    Panels and steps    Buttons    Loading
+     Error and notes    Fade between inputs and results    Results
+     AI terms (click to drop down)    Reduced motion */
 
 :root {
-  --text: #1a1a1a;
-  --muted: #5c5c5c;
-  --line: #d4d4d4;
-  --panel: #ffffff;
-  --page: #f4f4f2;
-  --accent: #1f4e8c;
-  --ok-bg: #dff3e3;
-  --ok-text: #14632b;
-  --flag-bg: #fdecc8;
-  --flag-text: #7a4b00;
+  /* Colour 1: amber, and its shades */
+  --accent: #ffb703;
+  --accent-dark: #a87700; /* button edge, pressed look */
+  --accent-faint: #2b2000; /* tinted backgrounds */
+
+  /* Colour 2: white, and its shades */
+  --white: #ffffff;
+  --white-soft: #c8c8c8; /* secondary text */
+  --white-dim: #8a8a8a; /* hints, placeholders */
+  --white-line: #333333; /* borders */
+  --white-faint: #141414; /* panels */
+
+  --black: #000000;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--page);
-  color: var(--text);
+  background: var(--black);
+  color: var(--white);
   font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 20px;
   line-height: 1.5;
 }
 
-main { max-width: 1160px; margin: 0 auto; padding: 32px 24px 48px; }
+/* ---------- Header ---------- */
 
-h1 { font-size: 40px; margin: 0 0 8px; }
-h2 { font-size: 32px; margin: 0 0 8px; }
+.topbar { border-bottom: 4px solid var(--accent); }
+.topbar-inner { max-width: 1160px; margin: 0 auto; padding: 28px 24px; }
+.topbar h1 { font-size: 42px; margin: 0 0 6px; letter-spacing: -0.5px; }
+.topbar .lead { margin: 0; color: var(--white-soft); font-size: 21px; }
+
+main { max-width: 1160px; margin: 0 auto; padding: 28px 24px 48px; }
+
+h2 { font-size: 34px; margin: 0 0 16px; }
 h3 { font-size: 24px; margin: 0 0 12px; }
-.lead { margin: 0 0 24px; color: var(--muted); }
+
+/* ---------- Panels and steps ---------- */
 
 .panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 20px 24px;
+  background: var(--white-faint);
+  border: 1px solid var(--white-line);
+  border-radius: 12px;
+  padding: 22px 26px;
   margin-bottom: 20px;
 }
 
-label { display: block; font-weight: 700; margin-bottom: 8px; }
+label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+/* Numbered circles that show the order of the steps. */
+.step {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--black);
+  font-size: 18px;
+  font-weight: 800;
+  flex: none;
+}
+
+.optional {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white-soft);
+  border: 1px solid var(--white-line);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
 
 textarea, input[type="text"] {
   width: 100%;
   font: inherit;
   font-size: 18px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  padding: 14px;
+  color: var(--white);
+  background: var(--black);
+  border: 2px solid var(--white-line);
+  border-radius: 8px;
+}
+textarea::placeholder, input[type="text"]::placeholder { color: var(--white-dim); }
+textarea:focus, input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-faint);
 }
 
-.row { display: flex; align-items: center; gap: 16px; margin: 12px 0 20px; }
+.row { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+.action-row { margin: 4px 0 28px; }
+
+.muted, .hint { color: var(--white-soft); }
+.hint { margin: -4px 0 14px; font-size: 17px; }
+
+/* ---------- Buttons: solid, with a raised edge that presses down ---------- */
 
 button {
   font: inherit;
-  font-weight: 700;
+  font-weight: 800;
   padding: 12px 28px;
-  border-radius: 6px;
-  border: 2px solid var(--accent);
+  border-radius: 10px;
+  border: none;
   background: var(--accent);
-  color: #fff;
+  color: var(--black);
   cursor: pointer;
+  box-shadow: 0 5px 0 var(--accent-dark);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
 }
-button.secondary { background: #fff; color: var(--accent); }
-button:disabled { opacity: 0.5; cursor: wait; }
+button:hover { filter: brightness(1.08); }
+button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--accent-dark); }
+button:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
+button:disabled { opacity: 0.5; cursor: wait; transform: none; }
 
-.muted { color: var(--muted); }
-.error { border-color: #c98a00; background: #fffaf0; }
-.note { font-weight: 700; color: var(--flag-text); }
+#translate { font-size: 24px; padding: 14px 48px; }
+
+/* Secondary buttons: white instead of amber. */
+button.secondary {
+  background: var(--white);
+  color: var(--black);
+  box-shadow: 0 5px 0 var(--white-dim);
+}
+button.secondary:active { box-shadow: 0 1px 0 var(--white-dim); }
+
+/* ---------- Loading ---------- */
+
+.loading { color: var(--accent); font-weight: 600; display: inline-flex; align-items: center; gap: 10px; }
+.loading[hidden] { display: none; }
+.loading::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--white-line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Error and notes ---------- */
+
+.error { border: 2px solid var(--accent); border-left-width: 10px; background: var(--accent-faint); }
+.error p { margin: 0 0 18px; font-weight: 700; color: var(--accent); }
+
+.note {
+  background: var(--accent-faint);
+  color: var(--accent);
+  border-left: 8px solid var(--accent);
+  padding: 12px 18px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* ---------- Fade between inputs and results ---------- */
+
+.inputs, #results { transition: opacity 0.4s ease, transform 0.4s ease; }
+.fading-out { opacity: 0; transform: translateY(-16px); }
+.fading-in { opacity: 0; transform: translateY(16px); }
+
+.results-bar { margin-bottom: 24px; }
+
+/* ---------- Results ---------- */
+
+.role-card { border-top: 6px solid var(--accent); }
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+}
+.what-they-do { margin: 0; font-size: 22px; color: var(--white-soft); }
+
+.predictions { border-top: 6px solid var(--white); }
 
 .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 
+/* Must have = amber, Nice to have = white. */
+.req.must { border-top: 6px solid var(--accent); }
+.req.must h3 { color: var(--accent); }
+.req.nice { border-top: 6px solid var(--white); }
+
+.count {
+  display: inline-block;
+  min-width: 34px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 800;
+  padding: 1px 10px;
+  border-radius: 999px;
+  vertical-align: middle;
+  color: var(--black);
+  background: var(--accent);
+}
+.req.nice .count { background: var(--white); }
+
 ul.plain { list-style: none; padding: 0; margin: 0; }
-ul.plain li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+ul.plain li { padding: 12px 0; border-bottom: 1px solid var(--white-line); }
 ul.plain li:last-child { border-bottom: none; }
 ul.plain strong { margin-right: 8px; }
-ul.plain q { display: block; color: var(--muted); font-size: 17px; margin-top: 4px; }
+ul.plain q {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 12px;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--white-soft);
+  border-left: 4px solid var(--white-line);
+}
+/* A flagged quote gets an amber bar too: this is the evidence to doubt. */
+ul.plain li.is-flagged q { border-left-color: var(--accent); color: var(--accent); }
 
+/* Badges: ok is a quiet white outline, flagged is loud solid amber. */
 .badge {
   display: inline-block;
   font-size: 15px;
-  font-weight: 700;
-  padding: 2px 10px;
+  font-weight: 800;
+  padding: 2px 12px;
   border-radius: 999px;
   margin-right: 10px;
   vertical-align: middle;
+  border: 2px solid transparent;
 }
-.badge.ok { background: var(--ok-bg); color: var(--ok-text); }
-.badge.flagged { background: var(--flag-bg); color: var(--flag-text); }
-.badge.missing { background: #ececec; color: var(--muted); }
+.badge.ok { color: var(--white); border-color: var(--white); }
+.badge.ok::before { content: "✓ "; }
+.badge.flagged { background: var(--accent); color: var(--black); border-color: var(--accent); }
+.badge.flagged::before { content: "! "; }
+.badge.missing { color: var(--white-dim); border: 2px dashed var(--white-dim); }
+.badge.missing::before { content: "✕ "; }
 
-dt { font-weight: 700; margin-top: 14px; }
-dd { margin: 4px 0 0; color: var(--text); }
+/* ---------- AI terms: click a term to drop down its explanation ---------- */
 
-.usage { font-size: 15px; color: var(--muted); text-align: right; }
+.terms { display: grid; gap: 12px; }
+
+.term summary {
+  list-style: none; /* hide the default triangle */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 21px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  /* Closed: amber outline. Open: solid amber (see .term[open] below). */
+  background: var(--black);
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  box-shadow: 0 5px 0 var(--accent-dark);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.term summary:hover { background: var(--accent-faint); }
+.term summary::-webkit-details-marker { display: none; }
+.term summary::after { content: "▾"; font-size: 22px; transition: transform 0.2s ease; }
+.term summary:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--accent-dark); }
+.term summary:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
+
+.term[open] summary { background: var(--accent); color: var(--black); }
+.term[open] summary::after { transform: rotate(180deg); }
+
+.term p {
+  margin: 10px 0 4px;
+  padding: 14px 20px;
+  font-size: 19px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-faint);
+  border-radius: 0 8px 8px 0;
+  animation: drop-down 0.25s ease;
+}
+@keyframes drop-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Terms not in our lookup yet: a quieter white outline button. */
+.term.unknown summary {
+  background: transparent;
+  color: var(--white-soft);
+  border: 2px solid var(--white-line);
+  box-shadow: none;
+}
+.term.unknown p { border-left-color: var(--white-line); background: var(--white-faint); color: var(--white-soft); }
+
+.usage { text-align: right; font-size: 15px; color: var(--white-dim); }
+
+/* People who ask their system for less motion get instant changes. */
+@media (prefers-reduced-motion: reduce) {
+  .inputs, #results, button, .term summary { transition: none; }
+  .term p { animation: none; }
+}
