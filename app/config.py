@@ -3,6 +3,12 @@
 import os
 from dataclasses import dataclass
 
+from dotenv import load_dotenv
+
+# Read settings from the .env file in the project folder, if there is one.
+# A variable already set in your shell wins over the same one in .env.
+load_dotenv()
+
 
 @dataclass(frozen=True)
 class Settings:

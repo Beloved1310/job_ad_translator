@@ -21,11 +21,13 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-export GEMINI_API_KEY="your-key-here"
+cp .env.example .env    # then put your key after GEMINI_API_KEY= in .env
 uvicorn app.main:app --reload
 ```
 
 Open http://127.0.0.1:8000, click **Load sample advert**, then **Translate**.
+
+The app reads your settings from `.env` when it starts. The `.env` file is in `.gitignore`, so your key is never committed. A variable set in your shell (for example `export GEMINI_API_KEY=...`) wins over the same one in `.env`.
 
 The app reads only `GEMINI_API_KEY`. The key stays on the server: it is never sent to the browser or written to the logs.
 
@@ -33,7 +35,7 @@ If the model is down, slow, or there is no key, the page shows a friendly messag
 
 ### Settings
 
-All settings are in [app/config.py](app/config.py) and come from environment variables:
+All settings are in [app/config.py](app/config.py). They come from environment variables or the `.env` file (see [.env.example](.env.example)):
 
 | Variable | Default | What it does |
 |---|---|---|

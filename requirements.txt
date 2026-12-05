@@ -3,6 +3,7 @@ fastapi>=0.165,<1
 uvicorn[standard]>=0.55,<1
 google-genai>=3.7,<4
 pydantic>=2.14,<3
+python-dotenv>=1.2,<2  # reads settings from the .env file
 httpx2>=2.18,<3  # google-genai's HTTP library; llm.py catches its timeout errors
 
 # Tests and linting
