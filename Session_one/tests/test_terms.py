@@ -6,7 +6,7 @@ WHAT IS TESTED
   "not in our lookup yet" message.
 """
 
-from app.terms import NOT_FOUND, TERMS, explain_term, explain_terms
+from Session_one.app.terms import NOT_FOUND, TERMS, explain_term, explain_terms
 
 REQUIRED_TERMS = [
     "LLM",

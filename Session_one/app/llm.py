@@ -27,9 +27,9 @@ import httpx2
 from google import genai
 from google.genai import errors, types
 
-from app.config import Settings
-from app.errors import ModelUnavailable
-from app.schemas import ModelOutput, TokenUsage
+from Session_one.app.config import Settings
+from Session_one.app.errors import ModelUnavailable
+from Session_one.app.schemas import ModelOutput, TokenUsage
 
 SYSTEM_PROMPT_PATH = Path(__file__).parent / "prompts" / "system.txt"
 

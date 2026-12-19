@@ -1,0 +1,19 @@
+# ci.yml: on every push, GitHub installs the app, checks code style with ruff,
+# and runs the tests. No API key needed: every test uses a fake model.
+name: CI
+
+on: [push]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      # No API key needed: every test uses a fake model.
+      - run: pytest -v
