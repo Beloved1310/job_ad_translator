@@ -1,0 +1,18 @@
+Backend Python Engineer
+
+Northgate Logistics tracks 50,000 parcels a day. Join the team that builds the APIs our drivers and customers use. You will own services from design to production, and help us move them into containers on the cloud.
+
+Must have:
+- Strong Python
+- FastAPI or Django
+- PostgreSQL, including query tuning
+- Docker
+- Writing tests with pytest
+
+Nice to have:
+- Redis or another cache
+- Kubernetes
+- AWS (Lambda, S3, RDS)
+- CI/CD with GitHub Actions
+
+Hybrid, three days a week in our Bristol office. Salary £55,000 to £65,000.

@@ -1,0 +1,4 @@
+.env
+.venv/
+coach.db
+__pycache__/

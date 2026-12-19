@@ -1,0 +1,19 @@
+ML Platform Engineer
+
+Fernhill Analytics trains and serves dozens of machine learning models. You will build the platform our data scientists use to train, deploy and monitor them.
+
+Must have:
+- Python for backend services
+- Kubernetes in production
+- Terraform for infrastructure as code
+- Docker
+- AWS or another major cloud
+
+Nice to have:
+- MLflow or a similar model registry
+- PostgreSQL
+- Monitoring with Prometheus and Grafana
+
+You will also be on call one week in six, with extra pay.
+
+Fully remote in the UK. Salary £70,000 to £80,000, plus a yearly learning budget.

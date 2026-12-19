@@ -1,0 +1,18 @@
+Applied AI Engineer
+
+Brightpath Health is adding AI features to its patient support app. You will build the backend services that call large language models, check their answers and track their cost.
+
+Must have:
+- 3+ years of Python
+- Building REST APIs (FastAPI or similar)
+- Calling LLM APIs such as Gemini or OpenAI
+- Writing automated tests
+
+Nice to have:
+- Retrieval-augmented generation (RAG) and vector databases
+- Docker
+- Prompt evaluation and monitoring
+
+You will work closely with clinicians to make sure every answer is safe and clear.
+
+Remote in the UK, with one office day a month in Manchester. Salary £60,000 to £70,000.

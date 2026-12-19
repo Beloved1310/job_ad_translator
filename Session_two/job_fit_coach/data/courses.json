@@ -1,0 +1,12 @@
+{
+  "fastapi": [
+    "FastAPI tutorial (https://fastapi.tiangolo.com/tutorial/)"
+  ],
+  "postgresql": [
+    "PostgreSQL tutorial (https://www.postgresql.org/docs/current/tutorial.html)"
+  ],
+  "aws": [
+    "AWS documentation (https://docs.aws.amazon.com/)",
+    "Getting started with AWS (https://aws.amazon.com/getting-started/)"
+  ]
+}
